@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/g.css?v=1793385070">
+<link rel="stylesheet" href="assets/g.css?v=1796567721">
 <script>document.documentElement.classList.add('js');window.BASE=""</script>
 <link rel="preload" as="image" href="img/hero-group.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Группа компаний «Легион»", "url": "https://artembelyaev1212-ops.github.io/Legion/", "telephone": "+7-999-440-75-27", "logo": "https://artembelyaev1212-ops.github.io/Legion/favicon.svg", "image": "https://artembelyaev1212-ops.github.io/Legion/img/og.jpg", "areaServed": ["Москва", "Московская область"], "subOrganization": [{"@type": "Organization", "name": "ООО «ГОЛТ»"}, {"@type": "Organization", "name": "ООО «Стройтехнологии»"}, {"@type": "Organization", "name": "ООО «Рубикон-ТИ»"}, {"@type": "Organization", "name": "ООО «Артстрой69»"}], "member": [{"@type": "Person", "name": "Беляев Артём Алексеевич", "jobTitle": "Индивидуальный предприниматель"}], "knowsAbout": ["Строительство и реконструкция", "Ремонт и отделка", "Инженерные системы", "Дизайн интерьеров", "Мебель на заказ", "Комплексное оснащение"]}</script>
@@ -28,6 +28,7 @@
     <a class="brand" href="" aria-label="Группа компаний «Легион» — на главную"><b>ЛЕГИОН</b><small>группа компаний</small></a>
     <nav class="nav" aria-label="Основное меню">
       <div class="dd"><button type="button" aria-haspopup="true">Направления</button><div class="dd-menu"><a href="stroitelstvo/">Строительство и реконструкция</a><a href="otdelka/">Ремонт и отделка</a><a href="inzhenernye-sistemy/">Инженерные системы</a><a href="dizajn-interera/">Дизайн интерьеров</a><a href="mebel-na-zakaz/">Мебель на заказ</a><a href="kompleksnoe-osnashchenie/">Комплексное оснащение</a></div></div>
+      <a href="genpodryadchikam/">Генподрядчикам</a>
       <a href="proekty/">Проекты</a>
       <a href="o-gruppe/">О группе</a>
       <a href="partners/">Дизайн-студиям</a>
@@ -40,19 +41,20 @@
 </header>
 <nav class="mnav" id="mnav" aria-label="Меню">
   <small>Направления</small><a href="stroitelstvo/">Строительство и реконструкция</a><a href="otdelka/">Ремонт и отделка</a><a href="inzhenernye-sistemy/">Инженерные системы</a><a href="dizajn-interera/">Дизайн интерьеров</a><a href="mebel-na-zakaz/">Мебель на заказ</a><a href="kompleksnoe-osnashchenie/">Комплексное оснащение</a>
-  <small>Компания</small><a href="proekty/">Проекты</a><a href="o-gruppe/">О группе</a><a href="partners/">Дизайн-студиям</a><a href="kontakty/">Контакты</a>
+  <small>Компания</small><a href="genpodryadchikam/">Генподрядчикам</a><a href="proekty/">Проекты</a><a href="o-gruppe/">О группе</a><a href="partners/">Дизайн-студиям</a><a href="kontakty/">Контакты</a>
   <a class="btn gold" href="tel:+79994407527">8 999 440-75-27</a>
 </nav>
 <main>
 <section class="hero" id="hero">
-  <div class="hero-bg"><img src="img/hero-group.jpg" alt="" aria-hidden="true"><canvas id="heroGL" aria-hidden="true"></canvas></div>
+  <div class="hero-bg"><img src="img/hero-group.jpg" alt="" aria-hidden="true" fetchpriority="high"><video id="heroVideo" muted loop playsinline preload="metadata" poster="img/hero-group.jpg" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap">
-    <span class="kicker">Группа компаний · Москва и МО</span>
-    <h1 class="display">Строим, отделываем <em>и обставляем</em> под ключ</h1>
-    <p class="lead">Пять компаний под одним управлением: строительство и реконструкция, вся внутренняя отделка, инженерные системы, дизайн и мебель на заказ. Один договор на весь объект.</p>
-    <div class="cta"><a class="btn gold" href="#zayavka">Обсудить объект <span class="ar">→</span></a><a class="btn" href="#calc">Рассчитать стоимость</a></div>
+    <span class="kicker">Москва и Московская область</span>
+    <h1 class="display">Внутренняя отделка <em>коммерческих помещений</em></h1>
+    <p class="lead">Отделываем офисы и коммерческие объекты в Москве и Московской области. Берём объект целиком или отдельный объём на субподряд.</p>
+    <div class="cta"><a class="btn gold" href="proekty/">Смотреть проекты <span class="ar">→</span></a><a class="btn" href="genpodryadchikam/">Генподрядчикам</a></div>
     <nav class="hero-dirs" aria-label="Направления"><a href="stroitelstvo/">Строительство</a><a href="otdelka/">Отделка</a><a href="inzhenernye-sistemy/">Инженерия</a><a href="dizajn-interera/">Дизайн</a><a href="mebel-na-zakaz/">Мебель</a><a href="kompleksnoe-osnashchenie/">Оснащение</a></nav>
   </div>
+  <button class="hero-pause" id="heroPause" type="button" hidden aria-pressed="false" aria-label="Поставить видео на паузу">Пауза</button>
   <div class="scroll-cue" aria-hidden="true"><span>Листайте</span><i></i></div>
 </section>
 <div class="strip" aria-hidden="true"><div class="strip-in"><span>Строительство и реконструкция</span><span>Ремонт и отделка</span><span>Инженерные системы</span><span>Дизайн интерьеров</span><span>Мебель на заказ</span><span>Комплексное оснащение</span><span>Строительство и реконструкция</span><span>Ремонт и отделка</span><span>Инженерные системы</span><span>Дизайн интерьеров</span><span>Мебель на заказ</span><span>Комплексное оснащение</span></div></div>
@@ -102,6 +104,17 @@
   </div>
 </section>
 
+<section id="proekty" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker rv">Проекты</span><h2 class="display rv d1">Что мы <em>уже сделали</em></h2></div>
+      <p class="lead rv d2">Офис в историческом здании, ресторан, административное здание и дизайн-проекты кабинетов. Каждый объект разобран как кейс: что сделали и как.</p>
+    </div>
+    <div class="cases"><a class="case-card rv" href="proekty/#office"><img src="img/7919.jpg" alt="Бизнес-центр в историческом здании" loading="lazy"><span class="t">Офис · историческое здание</span><h3>Бизнес-центр в историческом здании</h3></a><a class="case-card rv" href="proekty/#restaurant"><img src="img/7966.jpg" alt="Ресторан грузинской кухни" loading="lazy"><span class="t">Ресторан</span><h3>Ресторан грузинской кухни</h3></a><a class="case-card rv" href="proekty/#admin"><img src="img/7940.jpg" alt="Кабинеты, коридоры и лестницы" loading="lazy"><span class="t">Административное здание</span><h3>Кабинеты, коридоры и лестницы</h3></a><a class="case-card rv" href="proekty/#design"><img src="img/n1.jpg" alt="Кабинеты руководителей" loading="lazy"><span class="t">Дизайн-проект · визуализации</span><h3>Кабинеты руководителей</h3></a></div>
+    <div class="cta rv" style="margin-top:32px"><a class="btn" href="proekty/">Все проекты <span class="ar">→</span></a></div>
+  </div>
+</section>
+
 <section id="calc-sec">
   <div class="wrap">
     <div class="sec-head">
@@ -123,17 +136,6 @@
         <p class="fine">Цена ориентировочная, не оферта. Мебель на заказ и инженерные системы считаются отдельно по проекту.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="proekty" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="kicker rv">Проекты</span><h2 class="display rv d1">Что мы <em>уже сделали</em></h2></div>
-      <p class="lead rv d2">Офис в историческом здании, ресторан, административное здание и дизайн-проекты кабинетов. Каждый объект разобран как кейс: что сделали и как.</p>
-    </div>
-    <div class="cases"><a class="case-card rv" href="proekty/#office"><img src="img/7919.jpg" alt="Бизнес-центр в историческом здании" loading="lazy"><span class="t">Офис · историческое здание</span><h3>Бизнес-центр в историческом здании</h3></a><a class="case-card rv" href="proekty/#restaurant"><img src="img/7966.jpg" alt="Ресторан грузинской кухни" loading="lazy"><span class="t">Ресторан</span><h3>Ресторан грузинской кухни</h3></a><a class="case-card rv" href="proekty/#admin"><img src="img/7940.jpg" alt="Кабинеты, коридоры и лестницы" loading="lazy"><span class="t">Административное здание</span><h3>Кабинеты, коридоры и лестницы</h3></a><a class="case-card rv" href="proekty/#design"><img src="img/n1.jpg" alt="Кабинеты руководителей" loading="lazy"><span class="t">Дизайн-проект · визуализации</span><h3>Кабинеты руководителей</h3></a></div>
-    <div class="cta rv" style="margin-top:32px"><a class="btn" href="proekty/">Все проекты <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -204,9 +206,7 @@
   <button class="nx" id="lbN" type="button" aria-label="Следующее фото">→</button>
   <div class="cap" id="lbCap"></div>
 </div>
-<script src="assets/site-data.js?v=1793385070"></script>
-<script src="assets/g.js?v=1793385070"></script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
-<script type="module" src="assets/hero-gold.js?v=1793385070"></script>
+<script src="assets/site-data.js?v=1796567721"></script>
+<script src="assets/g.js?v=1796567721"></script>
 </body>
 </html>

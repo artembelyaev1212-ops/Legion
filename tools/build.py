@@ -102,7 +102,7 @@ CASES = [
        task='', area='', term='', address='',
        text='Отделка административного здания: венецианская штукатурка в коридорах и на лестницах, стеновые панели в кабинетах, подвесные потолки с кабельными лотками, керамогранит, замена дверей.',
        done=['Венецианская штукатурка в коридорах и на лестницах', 'Стеновые панели с отбойником в кабинетах', 'Подвесные потолки «Армстронг» и кабельные лотки', 'Керамогранит в коридорах и на лестничных маршах', 'Замена дверей и наличников', 'Короба вентиляции под штукатурку'],
-       img=['7940', '7944', '7947', '7928', '7931', '7929'], ba=('7927', '7928')),
+       img=['7940', '7944', '7947', '7928', '7931', '7929']),
   dict(slug='design', t='Дизайн-проект · визуализации', name='Кабинеты руководителей', cover='n1', note='3D-визуализации проекта, не фото готового объекта',
        task='', area='', term='', address='',
        text='Дизайн-проекты кабинетов руководителей с переговорными и зонами отдыха у панорамных окон: кессонные потолки с подсветкой, панели и колонны в шпоне, встроенные витрины, аквариумы в мебельных стенках, мраморные столешницы.',
@@ -148,6 +148,7 @@ def header(pre, cur=''):
     <a class="brand" href="{pre}" aria-label="Группа компаний «Легион» — на главную"><b>ЛЕГИОН</b><small>группа компаний</small></a>
     <nav class="nav" aria-label="Основное меню">
       <div class="dd"><button type="button" aria-haspopup="true">Направления</button><div class="dd-menu">{dd}</div></div>
+      <a href="{pre}genpodryadchikam/"{ac('genpodryadchikam')}>Генподрядчикам</a>
       <a href="{pre}proekty/"{ac('proekty')}>Проекты</a>
       <a href="{pre}o-gruppe/"{ac('o-gruppe')}>О группе</a>
       <a href="{pre}partners/"{ac('partners')}>Дизайн-студиям</a>
@@ -160,7 +161,7 @@ def header(pre, cur=''):
 </header>
 <nav class="mnav" id="mnav" aria-label="Меню">
   <small>Направления</small>{mdirs}
-  <small>Компания</small><a href="{pre}proekty/">Проекты</a><a href="{pre}o-gruppe/">О группе</a><a href="{pre}partners/">Дизайн-студиям</a><a href="{pre}kontakty/">Контакты</a>
+  <small>Компания</small><a href="{pre}genpodryadchikam/">Генподрядчикам</a><a href="{pre}proekty/">Проекты</a><a href="{pre}o-gruppe/">О группе</a><a href="{pre}partners/">Дизайн-студиям</a><a href="{pre}kontakty/">Контакты</a>
   <a class="btn gold" href="tel:{PHONE_RAW}">{PHONE}</a>
 </nav>
 '''
@@ -285,14 +286,15 @@ def build_home():
     hd = ''.join(f'<a href="{d["slug"]}/">{e(d["nav"])}</a>' for d in DIRS)
     body = header('') + f'''<main>
 <section class="hero" id="hero">
-  <div class="hero-bg"><img src="img/hero-group.jpg" alt="" aria-hidden="true"><canvas id="heroGL" aria-hidden="true"></canvas></div>
+  <div class="hero-bg"><img src="img/hero-group.jpg" alt="" aria-hidden="true" fetchpriority="high"><video id="heroVideo" muted loop playsinline preload="metadata" poster="img/hero-group.jpg" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap">
-    <span class="kicker">Группа компаний · Москва и МО</span>
-    <h1 class="display">Строим, отделываем <em>и обставляем</em> под ключ</h1>
-    <p class="lead">Пять компаний под одним управлением: строительство и реконструкция, вся внутренняя отделка, инженерные системы, дизайн и мебель на заказ. Один договор на весь объект.</p>
-    <div class="cta"><a class="btn gold" href="#zayavka">Обсудить объект <span class="ar">→</span></a><a class="btn" href="#calc">Рассчитать стоимость</a></div>
+    <span class="kicker">Москва и Московская область</span>
+    <h1 class="display">Внутренняя отделка <em>коммерческих помещений</em></h1>
+    <p class="lead">Отделываем офисы и коммерческие объекты в Москве и Московской области. Берём объект целиком или отдельный объём на субподряд.</p>
+    <div class="cta"><a class="btn gold" href="proekty/">Смотреть проекты <span class="ar">→</span></a><a class="btn" href="genpodryadchikam/">Генподрядчикам</a></div>
     <nav class="hero-dirs" aria-label="Направления">{hd}</nav>
   </div>
+  <button class="hero-pause" id="heroPause" type="button" hidden aria-pressed="false" aria-label="Поставить видео на паузу">Пауза</button>
   <div class="scroll-cue" aria-hidden="true"><span>Листайте</span><i></i></div>
 </section>
 <div class="strip" aria-hidden="true"><div class="strip-in">{STRIP}</div></div>
@@ -342,6 +344,17 @@ def build_home():
   </div>
 </section>
 
+<section id="proekty" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker rv">Проекты</span><h2 class="display rv d1">Что мы <em>уже сделали</em></h2></div>
+      <p class="lead rv d2">Офис в историческом здании, ресторан, административное здание и дизайн-проекты кабинетов. Каждый объект разобран как кейс: что сделали и как.</p>
+    </div>
+    {case_cards('', ['office', 'restaurant', 'admin', 'design'])}
+    <div class="cta rv" style="margin-top:32px"><a class="btn" href="proekty/">Все проекты <span class="ar">→</span></a></div>
+  </div>
+</section>
+
 <section id="calc-sec">
   <div class="wrap">
     <div class="sec-head">
@@ -366,17 +379,6 @@ def build_home():
   </div>
 </section>
 
-<section id="proekty" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="kicker rv">Проекты</span><h2 class="display rv d1">Что мы <em>уже сделали</em></h2></div>
-      <p class="lead rv d2">Офис в историческом здании, ресторан, административное здание и дизайн-проекты кабинетов. Каждый объект разобран как кейс: что сделали и как.</p>
-    </div>
-    {case_cards('', ['office', 'restaurant', 'admin', 'design'])}
-    <div class="cta rv" style="margin-top:32px"><a class="btn" href="proekty/">Все проекты <span class="ar">→</span></a></div>
-  </div>
-</section>
-
 <section id="voprosy" style="padding-top:0">
   <div class="wrap split">
     <div><span class="kicker rv">Вопросы</span><h2 class="display rv d1" style="margin-top:18px">Коротко <em>о главном</em></h2>
@@ -386,7 +388,7 @@ def build_home():
 </section>
 {form('главная')}
 </main>
-''' + footer('') + '<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>\n<script type="module" src="assets/hero-gold.js?v=' + V + '"></script>\n</body>\n</html>\n'
+''' + footer('') + '</body>\n</html>\n'
     page('', h + body)
 
 # ---------------------------------------------------------------- направления
@@ -450,17 +452,12 @@ def build_dirs():
 def build_projects():
     path = 'proekty/'
     cr, crld = crumbs('../', [('Проекты', '')])
-    pre, h = head('Реализованные проекты группы компаний «Легион»', 'Кейсы: офис в историческом здании, ресторан грузинской кухни, административное здание и дизайн-проекты кабинетов руководителей. Фото, состав работ, до и после.', path, img='7919', extra=crld)
+    pre, h = head('Реализованные проекты группы компаний «Легион»', 'Кейсы: офис в историческом здании, ресторан грузинской кухни, административное здание и дизайн-проекты кабинетов руководителей. Фото и состав работ.', path, img='7919', extra=crld)
     secs = ''
     for c in CASES:
         meta = [('Объект', c['t'])] + [(k, c[f]) for k, f in [('Задача', 'task'), ('Площадь', 'area'), ('Срок', 'term'), ('Адрес', 'address')] if c.get(f)]
         meta_html = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in meta)
         note = f'<span class="tag-note">{e(c["note"])}</span>' if c.get('note') else ''
-        ba = ''
-        if c.get('ba'):
-            b0, b1 = c['ba']
-            ba = f'''<div class="split" style="margin-top:56px;align-items:center"><div><span class="kicker rv">До и после</span><h3 class="rv d1" style="margin-top:16px;font-size:34px">Сначала то, что потом скроет потолок</h3><p class="muted rv d2" style="margin-top:14px">Один коридор: кабельные лотки и подвесная система до закрытия, затем готовая отделка. Потяните ползунок.</p></div>
-<div class="ba rv"><img src="../img/{b0}.jpg" alt="Коридор в процессе работ" loading="lazy"><img class="after" src="../img/{b1}.jpg" alt="Коридор после отделки" loading="lazy"><span class="l1">До</span><span class="l2">После</span><div class="bar"></div><div class="knob"></div><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после"></div></div>'''
         secs += f'''<article class="case" id="{c['slug']}">
   <div class="wrap">
     <div class="case-top">
@@ -468,7 +465,6 @@ def build_projects():
       <div class="rv d1"><dl class="meta">{meta_html}</dl><ul class="done">{''.join(f"<li>{e(x)}</li>" for x in c['done'])}</ul></div>
     </div>
     {gallery(c['img'], c['slug'], c['name'], pre, 'gal')}
-    {ba}
   </div>
 </article>
 '''
@@ -596,13 +592,70 @@ def build_partners():
 ''' + footer(pre) + '</body>\n</html>\n'
     page(path, h + body)
 
+def build_subcontract():
+    path = 'genpodryadchikam/'
+    pre, h = head('Внутренняя отделка на субподряде в Москве и Московской области — Легион', 'Субподряд по внутренней отделке для генподрядчиков: штукатурка, шпаклёвка, покраска, плитка и керамогранит, полы, перегородки и потолки. Отдельный вид работ, этаж или участок. Договор с ООО «ГОЛТ», безналичная оплата.', path, img='7940')
+    send = f'<a class="btn gold" href="{TG}" target="_blank" rel="noopener">Отправить ТЗ</a>'
+    call = f'<a class="btn" href="tel:{PHONE_RAW}">Позвонить · {PHONE}</a>'
+    vol = [('Штукатурка', 'Механизированная и ручная штукатурка стен, откосов и коробов под финишную отделку.'),
+           ('Шпаклёвка', 'Выравнивание и шпаклёвка стен и потолков под окраску и обои.'),
+           ('Покраска', 'Окраска стен и потолков водно-дисперсионными составами.'),
+           ('Плитка и керамогранит', 'Облицовка стен и укладка плитки и керамогранита на пол и лестницы.'),
+           ('Напольные покрытия', 'Кварцвинил, ковровая плитка и другие покрытия; подготовка основания.'),
+           ('Перегородки и потолки', 'Перегородки из ГКЛ и блоков, подвесные и реечные потолки.')]
+    vol_html = ''.join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in vol)
+    body = header(pre, 'genpodryadchikam') + f"""<main>
+<section class="page-hero">
+  <img src="../img/7940.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <span class="kicker">Москва и Московская область</span>
+    <h1 class="display" style="font-size:clamp(34px,4.4vw,62px);max-width:20ch">Внутренняя отделка <em>на субподряде</em> в Москве и Московской области</h1>
+    <p class="lead">Берём отдельный вид работ, этаж или согласованный участок в офисах, общественных и коммерческих зданиях.</p>
+    <div class="cta">{send}{call}</div>
+  </div>
+</section>
+<section id="raboty">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Какие объёмы <em>можем забрать</em></h2><p class="lead">Отдельный вид работ, этаж или согласованный участок.</p></div>
+    <div class="answers">{vol_html}</div>
+  </div>
+</section>
+<section id="usloviya">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Как <em>работаем</em></h2></div>
+    <div class="answers">
+      <div><b>Расчёт по ведомости объёмов</b><p>Присылайте ведомость или ТЗ: посчитаем и согласуем объём, который берём.</p></div>
+      <div><b>Договор с ООО «ГОЛТ»</b><p>Субподряд оформляем договором с ООО «ГОЛТ».</p></div>
+      <div><b>Безналичная оплата</b><p>Оплата по договору, безналичный расчёт.</p></div>
+      <div><b>Закрытие работ по этапам</b><p>Сдаём и закрываем объёмы по этапам, акты и КС-2, КС-3 готовим по условиям договора.</p></div>
+      <div><b>До выхода на объект</b><p>Аванс, материалы и график согласуем до выхода на объект.</p></div>
+    </div>
+  </div>
+</section>
+<section id="opyt">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Объекты <em>с нашей отделкой</em></h2></div>
+    {case_cards(pre, ['office', 'restaurant', 'admin'])}
+  </div>
+</section>
+<section id="kontakt">
+  <div class="wrap">
+    <h2 class="display">Посчитаем ваш <em>участок</em></h2>
+    <p class="lead">Пришлите адрес, ведомость объёмов или ТЗ и желаемую дату выхода. Ответим, какой участок можем взять.</p>
+    <div class="cta">{send}{call}</div>
+  </div>
+</section>
+</main>
+""" + footer(pre) + '</body>\n</html>\n'
+    page(path, h + body)
+
 def build_meta():
-    urls = [''] + [d['slug'] + '/' for d in DIRS] + ['proekty/', 'o-gruppe/', 'kontakty/', 'partners/']
+    urls = [''] + [d['slug'] + '/' for d in DIRS] + ['proekty/', 'o-gruppe/', 'kontakty/', 'partners/', 'genpodryadchikam/', 'smety/']
     today = datetime.date.today().isoformat()
     open(R + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     open(R + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
     nf = head('Страница не найдена — группа компаний «Легион»', 'Такой страницы нет.', '404.html')[1].replace('href="favicon', 'href="/Legion/favicon').replace('href="assets', 'href="/Legion/assets').replace('window.BASE=""', 'window.BASE="/Legion/"')
     open(R + '404.html', 'w').write(nf + header('/Legion/') + '<main><section style="padding-top:180px;min-height:70vh"><div class="wrap"><span class="kicker">404</span><h1 class="display" style="margin-top:20px">Такой страницы <em>нет</em></h1><div class="cta" style="margin-top:30px"><a class="btn gold" href="/Legion/">На главную</a></div></div></section></main>' + footer('/Legion/') + '</body></html>')
 
-build_home(); build_dirs(); build_projects(); build_about(); build_contacts(); build_partners(); build_meta()
+build_home(); build_dirs(); build_projects(); build_about(); build_contacts(); build_partners(); build_subcontract(); build_meta()
 print('ok', V)

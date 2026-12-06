@@ -5,6 +5,30 @@
   const C = window.CONTACT || {};
   const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
 
+  /* видео первого экрана: файл video/hero-office.(webm|mp4) подключается, только если он есть; иначе остаётся постер */
+  const hv = $('#heroVideo'), hp = $('#heroPause'), hero = $('#hero');
+  if (hv && hp && hero && !reduce) {
+    const base = window.BASE || '';
+    const ext = hv.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+    const url = base + 'video/hero-office.' + ext;
+    fetch(url, { method: 'HEAD' }).then(r => {
+      if (!r.ok) return;
+      hv.src = url;
+      hv.addEventListener('canplay', () => {
+        const p = hv.play();
+        const on = () => { hero.classList.add('has-video'); hp.hidden = false; };
+        p && p.then ? p.then(on).catch(() => {}) : on();
+      }, { once: true });
+      hp.addEventListener('click', () => {
+        const paused = !hv.paused;
+        paused ? hv.pause() : hv.play();
+        hp.textContent = paused ? 'Играть' : 'Пауза';
+        hp.setAttribute('aria-pressed', paused);
+        hp.setAttribute('aria-label', paused ? 'Запустить видео' : 'Поставить видео на паузу');
+      });
+    }).catch(() => {});
+  }
+
   /* шапка и плавающие кнопки */
   const top = $('#top'), fab = $('#fab');
   const onScroll = () => {
